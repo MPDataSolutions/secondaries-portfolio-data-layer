@@ -63,6 +63,9 @@ jobs:
 
       - name: Test portfolio dashboard
         run: python -m unittest discover -s dashboard/tests -v
+
+      - name: Generate quarterly investment report
+        run: python scripts/generate_report.py
         
       - name: Generate dbt documentation
         run: dbt docs generate --profiles-dir .
