@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: audit_fund_transaction_changes
+    description: >
+      Historical changes to previously reported fund transactions.
+      Compares successive source versions using null-safe
+      comparisons and exposes previous and revised values.
+
+    columns:
+      - name: fund_name
+        description: Fund affected by the historical change.
+
+      - name: transaction_date
+        description: Effective date of the corrected transaction.
+
+      - name: previous_transaction_amount
+        description: Previously reported financial amount.
+
+      - name: revised_transaction_amount
+        description: Subsequently reported financial amount.
+
+      - name: transaction_amount_change
+        description: Revised amount less previous amount.
+
+      - name: previous_source_extract
+        description: Extract containing the previous version.
+
+      - name: revised_source_extract
+        description: Extract containing the revised version.
+
+  - name: audit_fund_extract_comparison
+    description: >
+      Comparison of the two most recent fund extracts,
+      classifying logical transactions as new, unchanged,
+      corrected or missing.
+
+    columns:
+      - name: change_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - new
+                  - unchanged
+                  - corrected
+                  - missing
+
+  - name: audit_company_extract_comparison
+    description: >
+      Comparison of the two most recent company extracts,
+      identifying new, unchanged, corrected and missing
+      company valuations.
+
+    columns:
+      - name: change_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - new
+                  - unchanged
+                  - corrected
+                  - missing
+
+  - name: audit_extract_summary
+    description: >
+      Aggregated record counts by dataset and extract
+      change classification.
+
+  - name: audit_superseded_fund_valuations
+    description: >
+      Fund valuations excluded from financial calculations
+      because a competing valuation with a higher transaction
+      index exists for the same fund and reporting date.

@@ -1,0 +1,93 @@
+version: 2
+
+models:
+  - name: int_fund_transactions_reconciled
+    description: >
+      Latest available version of each logical fund transaction.
+      Historical versions are retained upstream in staging.
+      Records absent from later extracts are retained because
+      deletion semantics are not documented.
+
+    columns:
+      - name: fund_name
+        description: Name of the private equity fund.
+        data_tests:
+          - not_null
+
+      - name: transaction_amount
+        description: Latest reported signed transaction amount.
+        data_tests:
+          - not_null
+
+      - name: version_count
+        description: Number of supplied versions of the transaction.
+        data_tests:
+          - not_null
+
+  - name: int_company_valuations_reconciled
+    description: >
+      Latest available version of each logical company valuation
+      within its associated fund. Historical source versions
+      remain available in staging.
+
+    columns:
+      - name: fund_name
+        data_tests:
+          - not_null
+
+      - name: company_name
+        data_tests:
+          - not_null
+
+      - name: transaction_amount
+        data_tests:
+          - not_null
+
+      - name: version_count
+        description: Number of supplied versions of the valuation.
+        data_tests:
+          - not_null
+
+  - name: int_fund_transactions_resolved
+    description: >
+      Authoritative fund transactions for NAV calculations.
+      Competing valuations on the same date are resolved using
+      the highest transaction index. All non-valuation
+      transactions are retained.
+
+    columns:
+      - name: fund_name
+        data_tests:
+          - not_null
+
+      - name: transaction_date
+        data_tests:
+          - not_null
+
+      - name: transaction_amount
+        data_tests:
+          - not_null
+
+  - name: int_fund_reference
+    description: >
+      Authoritative fund size from the most recent available
+      extract for each fund. Fund size is treated as a current
+      reference attribute rather than a historically effective
+      attribute.
+
+    columns:
+      - name: fund_name
+        description: Natural business key identifying the fund.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: fund_size
+        description: Latest reported total fund size.
+        data_tests:
+          - not_null
+
+      - name: source_extract_date
+        description: Extract date from which fund size was obtained.
+        data_tests:
+          - not_null
