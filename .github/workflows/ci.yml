@@ -49,6 +49,9 @@ jobs:
       - name: Build and test dbt models
         run: dbt build --profiles-dir .
 
+      - name: Export financial reporting datasets
+        run: python scripts/export_outputs.py
+
       - name: Generate dbt documentation
         run: dbt docs generate --profiles-dir .
 

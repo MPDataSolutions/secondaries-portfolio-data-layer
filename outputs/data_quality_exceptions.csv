@@ -1,0 +1,3 @@
+fund_name,company_name,valuation_date,company_valuation,fund_size,ownership_effective_date,ownership_percentage,look_through_nav,calculation_status,source_extract,source_file
+Ironbrook Capital Partners,Other Assets,2020-06-30,4000000.00,50000000.00,,,,missing_commitment_history,extract_2022Q1,extract_2022Q1/company_data.csv
+Ironbrook Capital Partners,Solstice Foods,2020-06-30,66000000.00,50000000.00,,,,missing_commitment_history,extract_2022Q1,extract_2022Q1/company_data.csv
