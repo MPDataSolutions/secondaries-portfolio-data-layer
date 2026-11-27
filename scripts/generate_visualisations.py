@@ -5,6 +5,10 @@ from pathlib import Path
 from collections import defaultdict
 from datetime import date
 import argparse
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from reporting import queries
 
 import duckdb
 import matplotlib
@@ -38,56 +42,8 @@ PALETTE = [
 # Reporting queries
 # ---------------------------------------------------------
 
-LATEST_FUND_NAV_SQL = """
-    with ranked_nav as (
-        select
-            fund_name,
-            nav_date,
-            fund_nav,
-            row_number() over (
-                partition by fund_name
-                order by nav_date desc
-            ) as observation_rank
-        from main_marts.fct_fund_nav
-        where nav_date <= ?
-    )
-
-    select
-        fund_name,
-        nav_date,
-        fund_nav
-    from ranked_nav
-    where observation_rank = 1
-    order by fund_nav desc, fund_name
-"""
-
-
-COMPANY_SNAPSHOT_SQL = """
-    with latest_snapshots as (
-        select
-            fund_name,
-            max(valuation_date) as snapshot_date
-        from main_marts.fct_company_nav
-        where valuation_date <= ?
-        group by fund_name
-    )
-
-    select
-        company.fund_name,
-        company.company_name,
-        company.valuation_date,
-        company.look_through_nav,
-        coalesce(company.sector, 'Unclassified') as sector,
-        coalesce(company.country, 'Unclassified') as country,
-        company.calculation_status
-    from main_marts.fct_company_nav as company
-    inner join latest_snapshots as snapshot
-        on company.fund_name = snapshot.fund_name
-        and company.valuation_date = snapshot.snapshot_date
-    order by
-        company.fund_name,
-        company.company_name
-"""
+LATEST_FUND_NAV_SQL = queries.CHART_FUND_SNAPSHOT_SQL
+COMPANY_SNAPSHOT_SQL = queries.CHART_COMPANY_SNAPSHOT_SQL
 
 
 # ---------------------------------------------------------
@@ -239,15 +195,7 @@ def format_date_axis(ax):
 def plot_fund_nav(connection, reporting_date):
     """Track the historical value of each fund position."""
 
-    rows = connection.execute("""
-        select
-            fund_name,
-            nav_date,
-            fund_nav
-        from main_marts.fct_fund_nav
-        where nav_date <= ?
-        order by fund_name, nav_date
-    """, [reporting_date]).fetchall()
+    rows = connection.execute(queries.CHART_FUND_HISTORY_SQL, [reporting_date]).fetchall()
 
     funds = defaultdict(list)
 
@@ -445,20 +393,10 @@ def plot_company_nav_history(
             fund_name = holding[0]
             company_name = holding[1]
 
-            history = connection.execute("""
-                select
-                    valuation_date,
-                    look_through_nav,
-                    calculation_status
-                from main_marts.fct_company_nav
-                where fund_name = ?
-                    and company_name = ?
-                    and valuation_date <= ?
-                order by valuation_date
-            """, [
+            history = connection.execute(queries.CHART_COMPANY_HISTORY_SQL, [
+                reporting_date,
                 fund_name,
                 company_name,
-                reporting_date,
             ]).fetchall()
 
             dates = [row[0] for row in history]
@@ -563,17 +501,7 @@ def plot_exposure_breakdown(
 def plot_capital_activity(connection, reporting_date):
     """Compare committed, deployed and returned capital."""
 
-    rows = connection.execute("""
-        select
-            fund_name,
-            sum(commitment_amount) as committed_capital,
-            sum(capital_call_amount) as called_capital,
-            -sum(distribution_amount) as distributions_received
-        from main_marts.fct_fund_nav
-        where nav_date <= ?
-        group by fund_name
-        order by fund_name
-    """, [reporting_date]).fetchall()
+    rows = connection.execute(queries.CAPITAL_ACTIVITY_SQL, [reporting_date]).fetchall()
 
     fig, ax = plt.subplots(figsize=(12, 6))
 
@@ -654,25 +582,7 @@ def plot_capital_activity(connection, reporting_date):
 def plot_restatement_impact(connection, reporting_date):
     """Show the monetary impact of valuation corrections."""
 
-    rows = connection.execute("""
-        select
-            fund_name,
-            transaction_date,
-            previous_transaction_amount,
-            revised_transaction_amount,
-            transaction_amount_change
-        from main_audit.audit_fund_transaction_changes
-        where transaction_type = 'valuation'
-            and transaction_amount_change <> 0
-            and transaction_date <= ?
-        order by
-            abs(transaction_amount_change) desc,
-            fund_name,
-            transaction_date,
-            transaction_index,
-            source_extract_date
-        limit 10
-    """, [reporting_date]).fetchall()
+    rows = connection.execute(queries.CHART_RESTATEMENTS_SQL, [reporting_date]).fetchall()
 
     fig, ax = plt.subplots(figsize=(11, 5.5))
 
@@ -756,18 +666,7 @@ def get_reporting_date(connection, requested_date):
     if requested_date is not None:
         return requested_date
 
-    reporting_date = connection.execute("""
-        select max(observation_date)
-        from (
-            select nav_date as observation_date
-            from main_marts.fct_fund_nav
-
-            union all
-
-            select valuation_date as observation_date
-            from main_marts.fct_company_nav
-        ) as observations
-    """).fetchone()[0]
+    reporting_date = connection.execute(queries.LATEST_REPORTING_DATE_SQL).fetchone()[0]
 
     if reporting_date is None:
         raise ValueError(
