@@ -128,3 +128,40 @@ models:
 
       - name: latest_source_extract_date
         description: Latest extract date among the daily transactions.
+
+  - name: int_fund_ownership_history
+    description: >
+      Effective-dated fund ownership history calculated from
+      cumulative commitments and the latest reported fund size.
+      Grain is one record per fund per commitment activity date.
+
+    columns:
+      - name: fund_name
+        description: Natural business key identifying the fund.
+        data_tests:
+          - not_null
+
+      - name: effective_date
+        description: Date from which the ownership position applies.
+        data_tests:
+          - not_null
+
+      - name: cumulative_commitment_amount
+        description: Total commitments made on or before the effective date.
+        data_tests:
+          - not_null
+
+      - name: fund_size
+        description: Latest reported total fund size.
+        data_tests:
+          - not_null
+
+      - name: ownership_percentage
+        description: >
+          Fractional ownership calculated as cumulative commitments
+          divided by the latest reported fund size.
+        data_tests:
+          - not_null
+
+      - name: fund_size_source_extract_date
+        description: Extract date from which fund size was obtained.

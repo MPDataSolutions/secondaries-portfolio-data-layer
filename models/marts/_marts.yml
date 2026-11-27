@@ -72,3 +72,90 @@ models:
           Latest source extract date among transactions
           occurring on the NAV date. This is not the
           complete lineage of all historical NAV inputs.
+
+  - name: fct_company_nav
+    description: >
+      SecCapital's look-through exposure to underlying companies
+      using commitment-based fund ownership. Grain is one record
+      per fund, company and reported company valuation date.
+
+    columns:
+      - name: fund_name
+        description: Fund through which the company is held.
+        data_tests:
+          - not_null
+
+      - name: company_name
+        description: Name of the underlying portfolio company.
+        data_tests:
+          - not_null
+
+      - name: valuation_date
+        description: Effective date of the reported company valuation.
+        data_tests:
+          - not_null
+
+      - name: company_valuation
+        description: Reported valuation of the whole company.
+        data_tests:
+          - not_null
+
+      - name: fund_size
+        description: Latest reported total fund size.
+
+      - name: ownership_effective_date
+        description: Effective date of the matched ownership position.
+
+      - name: cumulative_commitment_amount
+        description: Commitments made on or before the valuation date.
+
+      - name: ownership_percentage
+        description: Fractional ownership of the associated fund.
+
+      - name: look_through_nav
+        description: >
+          Company valuation multiplied by SecCapital's
+          commitment-based fund ownership fraction.
+          Null where ownership cannot be established.
+
+      - name: calculation_status
+        description: Indicates whether ownership could be established.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - calculated
+                  - missing_fund_reference
+                  - missing_commitment_history
+                  - invalid_ownership
+                  - ownership_out_of_range
+
+      - name: ownership_method
+        description: Method used to determine fund ownership.
+        data_tests:
+          - not_null
+
+      - name: sector
+        description: Reported company sector.
+
+      - name: country
+        description: Standardised reported company country.
+
+      - name: region
+        description: Reported company region.
+
+      - name: transaction_index
+        description: Source transaction index.
+
+      - name: source_extract
+        description: Authoritative company valuation extract.
+
+      - name: source_extract_date
+        description: Date of the authoritative company valuation extract.
+
+      - name: source_file
+        description: Source file containing the company valuation.
+
+      - name: fund_size_source_extract_date
+        description: Extract date from which fund size was obtained.
