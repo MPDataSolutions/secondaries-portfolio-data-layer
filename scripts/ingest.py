@@ -1,3 +1,4 @@
+
 from pathlib import Path
 
 import duckdb
@@ -13,16 +14,36 @@ EXTRACTS = {
 }
 
 DATASETS = {
-    "fund_data": "fund_data.csv",
-    "company_data": "company_data.csv",
+    "fund_data": (
+        "fund_name",
+        "fund_size",
+        "transaction_type",
+        "transaction_index",
+        "transaction_date",
+        "transaction_amount",
+        "sector",
+        "country",
+        "region",
+    ),
+    "company_data": (
+        "fund_name",
+        "company_name",
+        "transaction_type",
+        "transaction_index",
+        "transaction_date",
+        "transaction_amount",
+        "sector",
+        "country",
+        "region",
+    ),
 }
 
 
 def ingest():
-    # Validate that all expected files exist before loading.
+    # Validate all expected source files before loading.
     for extract in EXTRACTS:
-        for filename in DATASETS.values():
-            path = RAW_DIR / extract / filename
+        for table_name in DATASETS:
+            path = RAW_DIR / extract / f"{table_name}.csv"
 
             if not path.is_file():
                 raise FileNotFoundError(path)
@@ -33,16 +54,19 @@ def ingest():
         try:
             conn.execute("CREATE SCHEMA IF NOT EXISTS raw")
 
-            for table_name, filename in DATASETS.items():
+            for table_name, columns in DATASETS.items():
+                filename = f"{table_name}.csv"
+                column_list = ", ".join(columns)
+
                 queries = []
                 parameters = []
 
                 for extract, extract_date in EXTRACTS.items():
                     path = RAW_DIR / extract / filename
 
-                    queries.append("""
+                    queries.append(f"""
                         SELECT
-                            *,
+                            {column_list},
                             CAST(? AS VARCHAR) AS source_extract,
                             CAST(? AS DATE) AS source_extract_date,
                             CAST(? AS VARCHAR) AS source_file
@@ -80,7 +104,11 @@ def ingest():
                 """).fetchall()
 
                 for extract, row_count in counts:
-                    print(f"{table_name} | {extract} | {row_count} rows")
+                    print(
+                        f"{table_name} | "
+                        f"{extract} | "
+                        f"{row_count} rows"
+                    )
 
             conn.execute("COMMIT")
 

@@ -47,7 +47,7 @@ select
     cast(
         history.cumulative_commitment_amount
             / nullif(reference.fund_size, 0)
-        as decimal(20, 12)
+        as decimal(18, 12)
     ) as ownership_percentage,
 
     reference.source_extract_date
