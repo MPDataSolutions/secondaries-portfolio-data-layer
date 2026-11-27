@@ -1,0 +1,9 @@
+secondaries_portfolio:
+  target: dev
+
+  outputs:
+    dev:
+      type: duckdb
+      path: portfolio.duckdb
+      schema: main
+      threads: 4

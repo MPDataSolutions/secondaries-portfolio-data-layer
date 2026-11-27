@@ -1,0 +1,23 @@
+fund_name,fund_size,transaction_type,transaction_index,transaction_date,transaction_amount,sector,country,region
+Palisade Ridge Capital,970000000,Commitment,1,31/12/2020,9700000,Venture Capital,United States,North America
+Palisade Ridge Capital,970000000,Valuation,1,31/12/2020,8000000,Venture Capital,United States,North America
+Palisade Ridge Capital,970000000,Valuation,2,31/12/2020,8500000,Venture Capital,United States,North America
+Palisade Ridge Capital,970000000,Valuation,1,31/03/2021,9000000,Venture Capital,United States,North America
+Palisade Ridge Capital,970000000,Valuation,1.000021,30/06/2021,9800000,Venture Capital,United States,North America
+Palisade Ridge Capital,970000000,Valuation,1,30/06/2021,9500000,Venture Capital,United States,North America
+Palisade Ridge Capital,970000000,Call,1,15/07/2021,1000000,Venture Capital,United States,North America
+Palisade Ridge Capital,970000000,Distribution,1,11/08/2021,-300000,Venture Capital,United States,North America
+Palisade Ridge Capital,970000000,Valuation,1,30/09/2021,11000000,Venture Capital,United States,North America
+Palisade Ridge Capital,970000000,Valuation,1,31/12/2021,12000000,Venture Capital,United States,North America
+Ironbrook Capital Partners,50000000,Commitment,1,31/12/2020,50000000,Private Equity,Sweden,Europe
+Ironbrook Capital Partners,50000000,Valuation,1,31/12/2020,50000000,Private Equity,Sweden,Europe
+Ironbrook Capital Partners,50000000,Valuation,1,30/06/2021,70000000,Private Equity,Sweden,Europe
+Ironbrook Capital Partners,50000000,Valuation,1,31/12/2021,71000000,Private Equity,Sweden,Europe
+Summitvale Equity Group,250000000,Commitment,1,31/12/2020,12500000,Private Equity,USA,North America
+Summitvale Equity Group,250000000,Valuation,1,31/12/2020,10000000,Private Equity,USA,North America
+Summitvale Equity Group,250000000,Valuation,1,31/03/2021,11000000,Private Equity,USA,North America
+Summitvale Equity Group,250000000,Valuation,1,30/06/2021,12000000,Private Equity,USA,North America
+Summitvale Equity Group,250000000,Distribution,1,01/07/2021,-1000000,Private Equity,USA,North America
+Summitvale Equity Group,250000000,Valuation,1,30/09/2021,12000000,Private Equity,USA,North America
+Summitvale Equity Group,250000000,Valuation,1,31/12/2021,12500000,Private Equity,USA,North America
+Summitvale Equity Group,250000000,Valuation,7,31/12/2021,13000000,Private Equity,USA,North America

@@ -1,0 +1,75 @@
+fund_name,company_name,transaction_type,transaction_index,transaction_date,transaction_amount,sector,country,region
+Palisade Ridge Capital,Evermark Industries,Valuation,1,31/12/2020,50000000,Consumer Discretionary,France,Europe
+Palisade Ridge Capital,Evermark Industries,Valuation,1,31/03/2021,60000000,Consumer Discretionary,France,Europe
+Palisade Ridge Capital,Evermark Industries,Valuation,1,30/06/2021,70000000,Consumer Discretionary,France,Europe
+Palisade Ridge Capital,Evermark Industries,Valuation,1,30/09/2021,90000000,Consumer Discretionary,France,Europe
+Palisade Ridge Capital,Evermark Industries,Valuation,1,31/12/2021,90000000,Consumer Discretionary,France,Europe
+Summitvale Equity Group,Axentis Financial,Valuation,1,31/12/2020,15000000,Finance,Luxembourg,Europe
+Summitvale Equity Group,Axentis Financial,Valuation,1,31/03/2021,19000000,Finance,Luxembourg,Europe
+Summitvale Equity Group,Axentis Financial,Valuation,1,30/06/2021,20000000,Finance,Luxembourg,Europe
+Summitvale Equity Group,Axentis Financial,Valuation,1,30/09/2021,20000000,Finance,Luxembourg,Europe
+Summitvale Equity Group,Axentis Financial,Valuation,1,31/12/2021,25000000,Finance,Luxembourg,Europe
+Palisade Ridge Capital,Zephiron Biopharma,Valuation,1,31/12/2020,200000000,Healthcare,France,Europe
+Palisade Ridge Capital,Zephiron Biopharma,Valuation,1,31/03/2021,200000000,Healthcare,France,Europe
+Palisade Ridge Capital,Zephiron Biopharma,Valuation,1,30/06/2021,210000000,Healthcare,France,Europe
+Palisade Ridge Capital,Zephiron Biopharma,Valuation,1,30/09/2021,220000000,Healthcare,France,Europe
+Palisade Ridge Capital,Zephiron Biopharma,Valuation,1,31/12/2021,220000000,Healthcare,France,Europe
+Summitvale Equity Group,Zephiron Biopharma,Valuation,1,31/12/2020,155000000,Healthcare,France,Europe
+Summitvale Equity Group,Zephiron Biopharma,Valuation,1,31/03/2021,180000000,Healthcare,France,Europe
+Summitvale Equity Group,Zephiron Biopharma,Valuation,1,30/06/2021,185000000,Healthcare,France,Europe
+Summitvale Equity Group,Zephiron Biopharma,Valuation,1,30/09/2021,190000000,Healthcare,France,Europe
+Summitvale Equity Group,Zephiron Biopharma,Valuation,1,31/12/2021,200000000,Healthcare,France,Europe
+Palisade Ridge Capital,Brightridge Technologies,Valuation,1,31/12/2020,150000000,Information Technology,United Kingdom,Europe
+Palisade Ridge Capital,Brightridge Technologies,Valuation,1,31/03/2021,155000000,Information Technology,United Kingdom,Europe
+Palisade Ridge Capital,Brightridge Technologies,Valuation,1,30/06/2021,170000000,Information Technology,United Kingdom,Europe
+Palisade Ridge Capital,Brightridge Technologies,Valuation,1,30/09/2021,175000000,Information Technology,United Kingdom,Europe
+Palisade Ridge Capital,Brightridge Technologies,Valuation,1,31/12/2021,175000000,Information Technology,United Kingdom,Europe
+Palisade Ridge Capital,Other Assets,Valuation,1,31/12/2020,20000000,,,
+Palisade Ridge Capital,Other Assets,Valuation,1,31/03/2021,20000000,,,
+Palisade Ridge Capital,Other Assets,Valuation,1,30/06/2021,35000000,,,
+Palisade Ridge Capital,Other Assets,Valuation,1,30/09/2021,105000000,,,
+Palisade Ridge Capital,Other Assets,Valuation,1,31/12/2021,105000000,,,
+Ironbrook Capital Partners,Other Assets,Valuation,1,31/12/2020,5000000,,,
+Ironbrook Capital Partners,Other Assets,Valuation,1,30/06/2020,4000000,,,
+Ironbrook Capital Partners,Other Assets,Valuation,1,31/12/2021,4000000,,,
+Summitvale Equity Group,Other Assets,Valuation,1,31/12/2020,5000000,,,
+Summitvale Equity Group,Other Assets,Valuation,1,31/03/2021,5000000,,,
+Summitvale Equity Group,Other Assets,Valuation,1,30/06/2021,5000000,,,
+Summitvale Equity Group,Other Assets,Valuation,1,30/09/2021,5000000,,,
+Summitvale Equity Group,Other Assets,Valuation,1,31/12/2021,5000000,,,
+Ironbrook Capital Partners,Solstice Foods,Valuation,1,31/12/2020,45000000,Consumer Staples,United States,North America
+Ironbrook Capital Partners,Solstice Foods,Valuation,1,30/06/2020,66000000,Consumer Staples,United States,North America
+Ironbrook Capital Partners,Solstice Foods,Valuation,1,31/12/2021,67000000,Consumer Staples,United States,North America
+Palisade Ridge Capital,Nexora Energy Solutions,Valuation,1,31/12/2020,70000000,Energy,United States,North America
+Palisade Ridge Capital,Nexora Energy Solutions,Valuation,1,31/03/2021,80000000,Energy,United States,North America
+Palisade Ridge Capital,Nexora Energy Solutions,Valuation,1,30/06/2021,110000000,Energy,United States,North America
+Palisade Ridge Capital,Nexora Energy Solutions,Valuation,1,30/09/2021,110000000,Energy,United States,North America
+Palisade Ridge Capital,Nexora Energy Solutions,Valuation,1,31/12/2021,110000000,Energy,United States,North America
+Palisade Ridge Capital,Velcoris Data Systems,Valuation,1,31/12/2020,300000000,Information Technology,United States,North America
+Palisade Ridge Capital,Velcoris Data Systems,Valuation,1,31/03/2021,320000000,Information Technology,United States,North America
+Palisade Ridge Capital,Velcoris Data Systems,Valuation,1,30/06/2021,320000000,Information Technology,United States,North America
+Palisade Ridge Capital,Velcoris Data Systems,Valuation,1,30/09/2021,320000000,Information Technology,United States,North America
+Palisade Ridge Capital,Velcoris Data Systems,Valuation,1,31/12/2021,380000000,Information Technology,United States,North America
+Summitvale Equity Group,Stellarion Robotics,Valuation,1,31/12/2020,17000000,Information Technology,United States,North America
+Summitvale Equity Group,Stellarion Robotics,Valuation,1,31/03/2021,20000000,Information Technology,United States,North America
+Summitvale Equity Group,Stellarion Robotics,Valuation,1,30/06/2021,30000000,Information Technology,United States,North America
+Summitvale Equity Group,Stellarion Robotics,Valuation,1,30/09/2021,25000000,Information Technology,United States,North America
+Summitvale Equity Group,Stellarion Robotics,Valuation,1,31/12/2021,30000000,Information Technology,United States,North America
+Palisade Ridge Capital,Triton Forge Manufacturing,Valuation,1,31/12/2020,60000000,Industrials,,
+Palisade Ridge Capital,Triton Forge Manufacturing,Valuation,1,31/03/2021,65000000,Industrials,,
+Palisade Ridge Capital,Triton Forge Manufacturing,Valuation,1,30/06/2021,65000000,Industrials,,
+Palisade Ridge Capital,Triton Forge Manufacturing,Valuation,1,30/09/2021,80000000,Industrials,,
+Palisade Ridge Capital,Triton Forge Manufacturing,Valuation,1,31/12/2021,120000000,Industrials,,
+Palisade Ridge Capital,Evermark Industries,Valuation,1,31/03/2022,95000000,Consumer Discretionary,France,Europe
+Palisade Ridge Capital,Zephiron Biopharma,Valuation,1,31/03/2022,230000000,Healthcare,France,Europe
+Palisade Ridge Capital,Brightridge Technologies,Valuation,1,31/03/2022,180000000,Information Technology,United Kingdom,Europe
+Palisade Ridge Capital,Nexora Energy Solutions,Valuation,1,31/03/2022,115000000,Energy,United States,North America
+Palisade Ridge Capital,Velcoris Data Systems,Valuation,1,31/03/2022,370000000,Information Technology,United States,North America
+Palisade Ridge Capital,Triton Forge Manufacturing,Valuation,1,31/03/2022,125000000,Industrials,,
+Palisade Ridge Capital,Other Assets,Valuation,1,31/03/2022,110000000,,,
+Summitvale Equity Group,Axentis Financial,Valuation,1,31/03/2022,26000000,Finance,Luxembourg,Europe
+Summitvale Equity Group,Zephiron Biopharma,Valuation,1,31/03/2022,205000000,Healthcare,France,Europe
+Summitvale Equity Group,Stellarion Robotics,Valuation,1,31/03/2022,32000000,Information Technology,United States,North America
+Summitvale Equity Group,Other Assets,Valuation,1,31/03/2022,5000000,,,
+Ironbrook Capital Partners,Halvard Marine,Valuation,1,31/03/2022,8000000,Industrials,Norway,Europe
+Ironbrook Capital Partners,Other Assets,Valuation,1,31/03/2022,3000000,,,
