@@ -1,0 +1,176 @@
+version: 2
+
+models:
+  - name: stg_fund_transactions
+    description: >
+      Standardised fund-level transactions from all supplied
+      quarterly extracts. One row represents one supplied fund
+      transaction record within a source extract. Historical
+      versions are retained for downstream reconciliation.
+
+    columns:
+      - name: fund_name
+        description: Name of the private equity fund.
+        data_type: varchar
+        data_tests:
+          - not_null
+
+      - name: fund_size
+        description: >
+          Total fund size reported in the source extract.
+          This is not necessarily the historical fund size
+          at the transaction date.
+        data_type: decimal(20,2)
+        data_tests:
+          - not_null
+
+      - name: transaction_type
+        description: Standardised fund transaction classification.
+        data_type: varchar
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - commitment
+                  - call
+                  - distribution
+                  - valuation
+
+      - name: transaction_index
+        description: >
+          Source-provided transaction index. Fractional
+          precision is retained to distinguish source records.
+        data_type: decimal(20,10)
+        data_tests:
+          - not_null
+
+      - name: transaction_date
+        description: Effective date of the financial transaction.
+        data_type: date
+        data_tests:
+          - not_null
+
+      - name: transaction_amount
+        description: >
+          Signed financial amount as supplied by the source,
+          standardised to a fixed-precision decimal.
+        data_type: decimal(20,2)
+        data_tests:
+          - not_null
+
+      - name: sector
+        description: Reported sector classification, where available.
+        data_type: varchar
+
+      - name: country
+        description: Standardised country classification, where available.
+        data_type: varchar
+
+      - name: region
+        description: Reported geographic region, where available.
+        data_type: varchar
+
+      - name: source_extract
+        description: Identifier of the originating quarterly extract.
+        data_type: varchar
+        data_tests:
+          - not_null
+
+      - name: source_extract_date
+        description: >
+          Reporting quarter-end date inferred from the extract
+          folder name. Not the actual delivery timestamp.
+        data_type: date
+        data_tests:
+          - not_null
+
+      - name: source_file
+        description: Relative path of the originating source CSV.
+        data_type: varchar
+        data_tests:
+          - not_null
+
+  - name: stg_company_valuations
+    description: >
+      Standardised underlying company valuations from all
+      supplied quarterly extracts. One row represents one
+      supplied company valuation record within a source extract.
+      Historical versions and fund associations are retained.
+
+    columns:
+      - name: fund_name
+        description: Name of the fund holding the underlying company.
+        data_type: varchar
+        data_tests:
+          - not_null
+
+      - name: company_name
+        description: Name of the underlying portfolio company.
+        data_type: varchar
+        data_tests:
+          - not_null
+
+      - name: transaction_type
+        description: Standardised company transaction classification.
+        data_type: varchar
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - valuation
+
+      - name: transaction_index
+        description: >
+          Source-provided transaction index, retaining
+          fractional precision.
+        data_type: decimal(20,10)
+        data_tests:
+          - not_null
+
+      - name: transaction_date
+        description: Effective date of the company valuation.
+        data_type: date
+        data_tests:
+          - not_null
+
+      - name: transaction_amount
+        description: >
+          Reported underlying company valuation before applying
+          SecCapital LP's ownership proportion.
+        data_type: decimal(20,2)
+        data_tests:
+          - not_null
+
+      - name: sector
+        description: Reported company sector, where available.
+        data_type: varchar
+
+      - name: country
+        description: Standardised company country, where available.
+        data_type: varchar
+
+      - name: region
+        description: Reported company geographic region, where available.
+        data_type: varchar
+
+      - name: source_extract
+        description: Identifier of the originating quarterly extract.
+        data_type: varchar
+        data_tests:
+          - not_null
+
+      - name: source_extract_date
+        description: >
+          Reporting quarter-end date inferred from the extract
+          folder name. Not the actual delivery timestamp.
+        data_type: date
+        data_tests:
+          - not_null
+
+      - name: source_file
+        description: Relative path of the originating source CSV.
+        data_type: varchar
+        data_tests:
+          - not_null
