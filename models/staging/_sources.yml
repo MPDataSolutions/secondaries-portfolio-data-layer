@@ -1,0 +1,44 @@
+version: 2
+
+sources:
+  - name: portfolio_raw
+    schema: raw
+    description: >
+      Original quarterly portfolio extracts loaded into DuckDB.
+      Historical versions are retained for reconciliation and auditing.
+
+    tables:
+      - name: fund_data
+        description: >
+          Fund-level commitments, capital calls, distributions
+          and valuations across all supplied extracts.
+
+        columns:
+          - name: source_extract
+            data_tests:
+              - not_null
+
+          - name: source_extract_date
+            data_tests:
+              - not_null
+
+          - name: source_file
+            data_tests:
+              - not_null
+
+      - name: company_data
+        description: >
+          Underlying company valuations across all supplied extracts.
+
+        columns:
+          - name: source_extract
+            data_tests:
+              - not_null
+
+          - name: source_extract_date
+            data_tests:
+              - not_null
+
+          - name: source_file
+            data_tests:
+              - not_null
