@@ -1,0 +1,9 @@
+# Standardise line endings for project files
+* text=auto
+*.sql text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+
+# Preserve original source extracts byte-for-byte
+data/raw/** -text
