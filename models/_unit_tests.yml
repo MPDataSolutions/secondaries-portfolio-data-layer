@@ -1,0 +1,135 @@
+version: 2
+
+unit_tests:
+  - name: test_fund_nav_financial_logic
+    description: >
+      Validates NAV roll-forward, commitment treatment,
+      valuation resets and pre-valuation cash flows
+      using synthetic financial transactions.
+
+    model: fct_fund_nav
+
+    given:
+      - input: ref('int_fund_daily_activity')
+        rows:
+          - {fund_name: Test Fund, transaction_date: '2020-01-01', commitment_amount: 1000, capital_call_amount: 0, distribution_amount: 0, valuation_amount: null}
+          - {fund_name: Test Fund, transaction_date: '2020-02-01', commitment_amount: 0, capital_call_amount: 200, distribution_amount: 0, valuation_amount: null}
+          - {fund_name: Test Fund, transaction_date: '2020-03-01', commitment_amount: 0, capital_call_amount: 0, distribution_amount: 0, valuation_amount: 500}
+          - {fund_name: Test Fund, transaction_date: '2020-04-01', commitment_amount: 0, capital_call_amount: 100, distribution_amount: 0, valuation_amount: null}
+          - {fund_name: Test Fund, transaction_date: '2020-05-01', commitment_amount: 0, capital_call_amount: 0, distribution_amount: -50, valuation_amount: null}
+          - {fund_name: Test Fund, transaction_date: '2020-06-01', commitment_amount: 200, capital_call_amount: 0, distribution_amount: 0, valuation_amount: null}
+          - {fund_name: Test Fund, transaction_date: '2020-07-01', commitment_amount: 0, capital_call_amount: 100, distribution_amount: 0, valuation_amount: 800}
+          - {fund_name: Test Fund, transaction_date: '2020-08-01', commitment_amount: 0, capital_call_amount: 0, distribution_amount: 0, valuation_amount: 0}
+
+    expect:
+      rows:
+        - {fund_name: Test Fund, nav_date: '2020-01-01', fund_nav: 0, cumulative_commitment_amount: 1000, nav_calculation_method: cash_flow_only}
+        - {fund_name: Test Fund, nav_date: '2020-02-01', fund_nav: 200, cumulative_commitment_amount: 1000, nav_calculation_method: cash_flow_only}
+        - {fund_name: Test Fund, nav_date: '2020-03-01', fund_nav: 500, cumulative_commitment_amount: 1000, nav_calculation_method: reported_valuation}
+        - {fund_name: Test Fund, nav_date: '2020-04-01', fund_nav: 600, cumulative_commitment_amount: 1000, nav_calculation_method: valuation_roll_forward}
+        - {fund_name: Test Fund, nav_date: '2020-05-01', fund_nav: 550, cumulative_commitment_amount: 1000, nav_calculation_method: valuation_roll_forward}
+        - {fund_name: Test Fund, nav_date: '2020-06-01', fund_nav: 550, cumulative_commitment_amount: 1200, nav_calculation_method: valuation_roll_forward}
+        - {fund_name: Test Fund, nav_date: '2020-07-01', fund_nav: 800, cumulative_commitment_amount: 1200, nav_calculation_method: reported_valuation}
+        - {fund_name: Test Fund, nav_date: '2020-08-01', fund_nav: 0, cumulative_commitment_amount: 1200, nav_calculation_method: reported_valuation}
+
+  - name: test_fund_transaction_reconciliation
+    description: >
+      Validates latest-version selection, retention of
+      historical records and ingestion of new transactions.
+
+    model: int_fund_transactions_reconciled
+
+    given:
+      - input: ref('stg_fund_transactions')
+        rows:
+          - {fund_name: Test Fund, transaction_type: valuation, transaction_date: '2020-12-31', transaction_index: 1, transaction_amount: 1000, source_extract_date: '2021-12-31'}
+          - {fund_name: Test Fund, transaction_type: valuation, transaction_date: '2020-12-31', transaction_index: 1, transaction_amount: 1200, source_extract_date: '2022-03-31'}
+          - {fund_name: Test Fund, transaction_type: commitment, transaction_date: '2020-01-01', transaction_index: 1, transaction_amount: 5000, source_extract_date: '2021-12-31'}
+          - {fund_name: Test Fund, transaction_type: call, transaction_date: '2022-02-01', transaction_index: 1, transaction_amount: 300, source_extract_date: '2022-03-31'}
+
+    expect:
+      rows:
+        - {fund_name: Test Fund, transaction_type: valuation, transaction_date: '2020-12-31', transaction_index: 1, transaction_amount: 1200, version_count: 2}
+        - {fund_name: Test Fund, transaction_type: commitment, transaction_date: '2020-01-01', transaction_index: 1, transaction_amount: 5000, version_count: 1}
+        - {fund_name: Test Fund, transaction_type: call, transaction_date: '2022-02-01', transaction_index: 1, transaction_amount: 300, version_count: 1}
+
+  - name: test_authoritative_valuation_selection
+    description: >
+      Validates selection of the highest valuation index
+      while retaining independent cash flow transactions.
+
+    model: int_fund_transactions_resolved
+
+    given:
+      - input: ref('int_fund_transactions_reconciled')
+        rows:
+          - {fund_name: Test Fund, transaction_type: valuation, transaction_date: '2020-12-31', transaction_index: 1, transaction_amount: 1000}
+          - {fund_name: Test Fund, transaction_type: valuation, transaction_date: '2020-12-31', transaction_index: 1.000021, transaction_amount: 1200}
+          - {fund_name: Test Fund, transaction_type: call, transaction_date: '2021-01-01', transaction_index: 1, transaction_amount: 100}
+          - {fund_name: Test Fund, transaction_type: call, transaction_date: '2021-01-01', transaction_index: 2, transaction_amount: 200}
+
+    expect:
+      rows:
+        - {fund_name: Test Fund, transaction_type: valuation, transaction_date: '2020-12-31', transaction_index: 1.000021, transaction_amount: 1200}
+        - {fund_name: Test Fund, transaction_type: call, transaction_date: '2021-01-01', transaction_index: 1, transaction_amount: 100}
+        - {fund_name: Test Fund, transaction_type: call, transaction_date: '2021-01-01', transaction_index: 2, transaction_amount: 200}
+
+  - name: test_cumulative_fund_ownership
+    description: >
+      Validates cumulative commitments and ownership
+      changes using the latest reported fund size.
+
+    model: int_fund_ownership_history
+
+    given:
+      - input: ref('int_fund_daily_activity')
+        rows:
+          - {fund_name: Test Fund, transaction_date: '2020-01-01', commitment_amount: 100}
+          - {fund_name: Test Fund, transaction_date: '2020-02-01', commitment_amount: 0, capital_call_amount: 50}
+          - {fund_name: Test Fund, transaction_date: '2020-03-01', commitment_amount: 200}
+
+      - input: ref('int_fund_reference')
+        rows:
+          - {fund_name: Test Fund, fund_size: 1000, source_extract_date: '2022-03-31'}
+
+    expect:
+      rows:
+        - {fund_name: Test Fund, effective_date: '2020-01-01', cumulative_commitment_amount: 100, ownership_percentage: 0.1}
+        - {fund_name: Test Fund, effective_date: '2020-03-01', cumulative_commitment_amount: 300, ownership_percentage: 0.3}
+
+  - name: test_effective_dated_company_nav
+    description: >
+      Validates historical ownership matching, missing
+      commitment history, same-day ownership changes
+      and separation of holdings across funds.
+
+    model: fct_company_nav
+
+    given:
+      - input: ref('int_company_valuations_reconciled')
+        rows:
+          - {fund_name: Fund A, company_name: Test Company, transaction_date: '2020-01-01', transaction_amount: 10000}
+          - {fund_name: Fund A, company_name: Test Company, transaction_date: '2020-03-01', transaction_amount: 10000}
+          - {fund_name: Fund A, company_name: Test Company, transaction_date: '2020-06-01', transaction_amount: 10000}
+          - {fund_name: Fund A, company_name: Test Company, transaction_date: '2020-07-01', transaction_amount: 10000}
+          - {fund_name: Fund B, company_name: Test Company, transaction_date: '2020-07-01', transaction_amount: 10000}
+ 
+      - input: ref('int_fund_ownership_history')
+        rows:
+          - {fund_name: Fund A, effective_date: '2020-02-01', cumulative_commitment_amount: 100, ownership_percentage: 0.1}
+          - {fund_name: Fund A, effective_date: '2020-06-01', cumulative_commitment_amount: 200, ownership_percentage: 0.2}
+          - {fund_name: Fund B, effective_date: '2020-02-01', cumulative_commitment_amount: 500, ownership_percentage: 0.5}
+
+      - input: ref('int_fund_reference')
+        rows:
+          - {fund_name: Fund A, fund_size: 1000, source_extract_date: '2022-03-31'}
+          - {fund_name: Fund B, fund_size: 1000, source_extract_date: '2022-03-31'}
+
+    expect:
+      rows:
+        - {fund_name: Fund A, company_name: Test Company, valuation_date: '2020-01-01', ownership_percentage: null, look_through_nav: null, calculation_status: missing_commitment_history}
+        - {fund_name: Fund A, company_name: Test Company, valuation_date: '2020-03-01', ownership_percentage: 0.1, look_through_nav: 1000, calculation_status: calculated}
+        - {fund_name: Fund A, company_name: Test Company, valuation_date: '2020-06-01', ownership_percentage: 0.2, look_through_nav: 2000, calculation_status: calculated}
+        - {fund_name: Fund A, company_name: Test Company, valuation_date: '2020-07-01', ownership_percentage: 0.2, look_through_nav: 2000, calculation_status: calculated}
+        - {fund_name: Fund B, company_name: Test Company, valuation_date: '2020-07-01', ownership_percentage: 0.5, look_through_nav: 5000, calculation_status: calculated}
+
