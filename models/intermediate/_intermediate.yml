@@ -91,3 +91,40 @@ models:
         description: Extract date from which fund size was obtained.
         data_tests:
           - not_null
+
+  - name: int_fund_daily_activity
+    description: >
+      Daily aggregated financial activity for each fund,
+      derived from authoritative reconciled transactions.
+      Grain is one record per fund per transaction date.
+
+    columns:
+      - name: fund_name
+        description: Natural business key identifying the fund.
+        data_tests:
+          - not_null
+
+      - name: transaction_date
+        description: Effective date of the financial activity.
+        data_tests:
+          - not_null
+
+      - name: commitment_amount
+        description: Total commitments made on the date.
+
+      - name: capital_call_amount
+        description: Total capital called on the date.
+
+      - name: distribution_amount
+        description: Total signed distributions on the date.
+
+      - name: valuation_amount
+        description: >
+          Authoritative reported valuation.
+          Null where no valuation was reported.
+
+      - name: transaction_count
+        description: Number of authoritative transactions aggregated.
+
+      - name: latest_source_extract_date
+        description: Latest extract date among the daily transactions.

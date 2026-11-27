@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: fct_fund_nav
+    description: >
+      SecCapital's calculated investment NAV for each fund
+      at every reported transaction date. NAV is reset by
+      authoritative valuations and adjusted by subsequent
+      capital calls and signed distributions.
+      Grain is one record per fund per NAV date.
+
+    columns:
+      - name: fund_name
+        description: Natural business key identifying the fund.
+        data_tests:
+          - not_null
+
+      - name: nav_date
+        description: Effective date of the NAV position.
+        data_tests:
+          - not_null
+
+      - name: commitment_amount
+        description: Commitments made on the NAV date.
+
+      - name: capital_call_amount
+        description: Capital called on the NAV date.
+
+      - name: distribution_amount
+        description: Signed distributions on the NAV date.
+
+      - name: valuation_amount
+        description: Reported valuation on the NAV date, if available.
+
+      - name: cumulative_commitment_amount
+        description: Total commitments made on or before the NAV date.
+        data_tests:
+          - not_null
+
+      - name: latest_valuation_date
+        description: Date of the most recent authoritative valuation.
+
+      - name: latest_valuation_amount
+        description: Most recent authoritative valuation amount.
+
+      - name: net_cash_flow_since_valuation
+        description: >
+          Signed net cash flows after the latest valuation,
+          or cumulative cash flows before the first valuation.
+
+      - name: fund_nav
+        description: Calculated value of SecCapital's fund position.
+        data_tests:
+          - not_null
+
+      - name: nav_calculation_method
+        description: Identifies the basis of the NAV calculation.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - reported_valuation
+                  - valuation_roll_forward
+                  - cash_flow_only
+
+      - name: transaction_count
+        description: Number of authoritative transactions on the date.
+
+      - name: latest_source_extract_date
+        description: >
+          Latest source extract date among transactions
+          occurring on the NAV date. This is not the
+          complete lineage of all historical NAV inputs.
