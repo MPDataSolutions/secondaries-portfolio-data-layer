@@ -1,4 +1,4 @@
-"""Interactive secondaries portfolio monitoring dashboard."""
+﻿"""Interactive secondaries portfolio monitoring dashboard."""
 import pandas as pd
 import plotly.express as px
 import streamlit as st
@@ -12,7 +12,7 @@ from data_access import (
 
 PALETTE = ['#142D4E', '#168578', '#527DA5', '#C49A53', '#8064A2', '#64748B', '#B45353']
 
-st.set_page_config(page_title='SecCapital | Portfolio Intelligence', page_icon='📊', layout='wide')
+st.set_page_config(page_title='SecCapital | Portfolio Intelligence', page_icon='ðŸ“Š', layout='wide')
 
 
 def format_amount(value):
@@ -35,7 +35,7 @@ def display_chart(fig):
     fig.update_yaxes(gridcolor='#E2E8F0', showline=False)
     fig.update_traces(texttemplate='%{x:.3s}', textposition='outside',
                       cliponaxis=False, selector=dict(type='bar', orientation='h'))
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 
 def display_table(frame, filename):
@@ -55,7 +55,7 @@ def display_table(frame, filename):
             config[column] = st.column_config.NumberColumn(label, format='localized')
         else:
             config[column] = st.column_config.TextColumn(label)
-    st.dataframe(display_frame, use_container_width=True, hide_index=True, column_config=config)
+    st.dataframe(display_frame, width="stretch", hide_index=True, column_config=config)
     st.download_button('Download CSV', data=frame.to_csv(index=False).encode('utf-8'),
                        file_name=filename, mime='text/csv', key=filename)
 
