@@ -1,4 +1,4 @@
-﻿"""Interactive secondaries portfolio monitoring dashboard."""
+"""Interactive secondaries portfolio monitoring dashboard."""
 import pandas as pd
 import plotly.express as px
 import streamlit as st
@@ -12,7 +12,7 @@ from data_access import (
 
 PALETTE = ['#142D4E', '#168578', '#527DA5', '#C49A53', '#8064A2', '#64748B', '#B45353']
 
-st.set_page_config(page_title='SecCapital | Portfolio Intelligence', page_icon='ðŸ“Š', layout='wide')
+st.set_page_config(page_title='SecCapital | Portfolio Intelligence', page_icon='📊', layout='wide')
 
 
 def format_amount(value):
