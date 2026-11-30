@@ -140,12 +140,12 @@ Fund NAV = latest valuation + subsequent calls + subsequent signed distributions
 
 Commitments do not directly affect NAV. Window functions identify valuation periods and accumulate cash flows within each period. A new valuation resets the position.
 
-Two assumptions are required where the brief does not specify behaviour:
+Two POC decisions are required where the brief does not specify behaviour:
 
 - Before the first valuation, assume a zero opening balance and roll forward observed cash flows (`cash_flow_only`).
 - If a valuation and cash flow occur on the same date, treat the valuation as the closing position, inclusive of that day's activity.
 
-Both should be confirmed with the business before production use. The mart exposes valuation anchors, cash flows, cumulative commitments, calculation method and daily source metadata. Daily source metadata does not represent complete historical lineage.
+Both should be confirmed with the business before production use. Same-day calls and distributions are included in the valuation-period NAV, while commitment-only dates do not change NAV. The mart exposes valuation anchors, cash flows, cumulative commitments, calculation method and daily source metadata. Daily source metadata does not represent complete historical lineage.
 
 ### Palisade Ridge Capital: acceptance check
 

@@ -29,7 +29,7 @@ unit_tests:
         - {fund_name: Test Fund, nav_date: '2020-04-01', fund_nav: 600, cumulative_commitment_amount: 1000, nav_calculation_method: valuation_roll_forward}
         - {fund_name: Test Fund, nav_date: '2020-05-01', fund_nav: 550, cumulative_commitment_amount: 1000, nav_calculation_method: valuation_roll_forward}
         - {fund_name: Test Fund, nav_date: '2020-06-01', fund_nav: 550, cumulative_commitment_amount: 1200, nav_calculation_method: valuation_roll_forward}
-        - {fund_name: Test Fund, nav_date: '2020-07-01', fund_nav: 800, cumulative_commitment_amount: 1200, nav_calculation_method: reported_valuation}
+        - {fund_name: Test Fund, nav_date: '2020-07-01', fund_nav: 900, cumulative_commitment_amount: 1200, nav_calculation_method: reported_valuation}
         - {fund_name: Test Fund, nav_date: '2020-08-01', fund_nav: 0, cumulative_commitment_amount: 1200, nav_calculation_method: reported_valuation}
 
   - name: test_fund_transaction_reconciliation
