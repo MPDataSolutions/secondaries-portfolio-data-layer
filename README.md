@@ -143,7 +143,7 @@ Commitments do not directly affect NAV. Window functions identify valuation peri
 Two POC decisions are required where the brief does not specify behaviour:
 
 - Before the first valuation, assume a zero opening balance and roll forward observed cash flows (`cash_flow_only`).
-- If a valuation and cash flow occur on the same date, treat the valuation as the closing position, inclusive of that day's activity.
+- If a valuation and cash flow occur on the same date, assume the reported valuation excludes that day's capital calls and distributions. These cash movements are therefore applied to the reported valuation when calculating closing NAV. This is a documented assumption because the source does not provide intraday transaction ordering or valuation cut-off information.
 
 Both should be confirmed with the business before production use. Same-day calls and distributions are included in the valuation-period NAV, while commitment-only dates do not change NAV. The mart exposes valuation anchors, cash flows, cumulative commitments, calculation method and daily source metadata. Daily source metadata does not represent complete historical lineage.
 
