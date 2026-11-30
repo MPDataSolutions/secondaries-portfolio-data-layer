@@ -1,6 +1,8 @@
 # Secondaries Portfolio Data Layer
 
-A reproducible data pipeline for SecCapital's fund NAV and look-through company NAV reporting. The pipeline reconciles quarterly deliveries, handles historical corrections and publishes tested financial reporting tables with supporting audit models.
+This is my solution to the SecCapital take-home exercise. It calculates fund NAV and look-through company NAV from the two quarterly extracts, taking account of historical corrections and retaining an audit trail.
+
+The original four-hour assessment is preserved at `v1.0.0-assessment`. I developed the optional reporting features separately on `feature/reporting-enhancements`.
 
 ## Results
 
@@ -206,7 +208,7 @@ A fresh remote clone and independent Python environment successfully executed th
 
 Before publishing financial results, I would reconcile provider control totals, confirm source keys and correction semantics, resolve missing ownership, agree valuation cut-offs and opening balances, validate currency and rounding policy, and obtain business sign-off on the ownership methodology.
 
-## Enterprise scalability
+## Moving to production
 
 A full rebuild is appropriate for 184 raw records and simplifies historical restatements. Some of the current tests and transformations would be expensive to execute on every load at enterprise scale.
 
@@ -234,6 +236,6 @@ I used ChatGPT to streamline implementation, including drafting and refining SQL
 
 ## Time spent and deferred work
 
-Approximately four hours, including discovery, implementation, testing and documentation. I prioritised the two financial outputs, historical reconciliation and validation.
+Approximately four hours in total. I started by reading the brief and profiling the extracts, then focused on ingestion, reconciliation and the two NAV models. I used the remaining time for financial acceptance checks, automated tests, a clean build and documentation. I did not record timings for individual tasks.
 
 I deferred the second ownership methodology, production orchestration, automated extract discovery, incremental processing, master-data management, comprehensive schema-drift handling, performance benchmarking and a reporting dashboard. These would be considered once the business rules and production requirements are agreed.
