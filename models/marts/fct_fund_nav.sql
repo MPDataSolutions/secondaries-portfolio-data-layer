@@ -72,10 +72,7 @@ nav_components as (
             over valuation_history as latest_valuation_amount,
 
         sum(
-            case
-                when valuation_amount is not null then 0
-                else capital_call_amount + distribution_amount
-            end
+            capital_call_amount + distribution_amount
         ) over valuation_history as net_cash_flow_since_valuation
 
     from valuation_periods
